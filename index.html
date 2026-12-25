@@ -1,112 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A personal website about Mohamed Salah and my journey learning web development.">
-    <title>My First Website | Mohamed Salah</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17152d">
+  <meta name="description" content="Mustafa Elmasry — Freelance Web Developer & Creative Designer. Turning Ideas Into Reality.">
+  <title>Mustafa Elmasry — Pixel Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="site-header">
-        <nav class="navbar container" aria-label="Main navigation">
-            <a class="brand" href="#home">My Website</a>
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#cards">Salah's Journey</a>
-                <a href="#form-section">Contact</a>
-            </div>
-        </nav>
-    </header>
-    <main>
-        <section id="home" class="hero container">
-            <span class="badge">New project</span>
-            <div class="hero-text">
-                <p class="eyebrow">Learning by building</p>
-                <h1>My First Website</h1>
-                <p>I'm learning HTML and CSS with Sprix, and this is one of my first projects.</p>
-                <div class="hero-actions">
-                    <a class="button" href="https://sprixportal.jp/" target="_blank" rel="noopener noreferrer">Start learning</a>
-                    <a class="text-link" href="https://sprixportal.jp/" target="_blank" rel="noopener noreferrer">Open Sprix website</a>
-                </div>
-            </div>
-            <img class="hero-image" src="masry%20img.webp" alt="A student sitting at a computer and learning web development">
-        </section>
-        <section id="cards" class="cards-section container">
-            <div class="section-heading">
-                <p class="eyebrow">My inspiration</p>
-                <h2>Mohamed Salah's Journey</h2>
-                <p>A few notes about the player who inspires me.</p>
-            </div>
-            <div class="cards-grid">
-                <article class="card">
-                    <div class="card-visual salah-visual" role="img" aria-label="Mohamed Salah themed visual"><span>MO</span><strong>THE EGYPTIAN KING</strong></div>
-                    <div class="card-content">
-                        <h3>I Love Mohamed Salah</h3>
-                        <p>I love Mohamed Salah, and I don't see him as just an ordinary player. I've followed his journey since his early days at Al Mokawloon, and I've watched him grow into one of Egypt's most successful footballers. His dedication and progress make him a role model for young people.</p>
-                        <p>His journey through European football, his performances with Liverpool, and his commitment to the Egyptian national team have made him a major source of inspiration for me.</p>
-                        <a class="button button-small" href="https://www.youtube.com/watch?v=D5m0UWZWMTc" target="_blank" rel="noopener noreferrer">Watch Salah videos</a>
-                    </div>
-                </article>
-                <article class="card">
-                    <div class="card-visual award-visual" role="img" aria-label="Football award themed visual"><span>★</span><strong>ACHIEVEMENTS</strong></div>
-                    <div class="card-content">
-                        <h3>Among Mohamed Salah's Achievements</h3>
-                        <p>One of Salah's notable achievements is winning the PFA Players' Player of the Year award three times. This places him among the most celebrated players in the history of the award.</p>
-                        <a class="text-link" href="https://en.wikipedia.org/wiki/Mohamed_Salah" target="_blank" rel="noopener noreferrer">Read more about Salah</a>
-                    </div>
-                </article>
-                <article class="card">
-                    <div class="card-visual roma-visual" role="img" aria-label="AS Roma themed visual"><span>AS</span><strong>ROMA</strong></div>
-                    <div class="card-content">
-                        <h3>Mohamed Salah at AS Roma</h3>
-                        <p>After his time at Fiorentina, Salah joined AS Roma in 2015. His pace, dribbling, and goal contributions made him an important player and helped prepare him for the next stage of his career.</p>
-                    </div>
-                </article>
-                <article class="card">
-                    <div class="card-visual basel-visual" role="img" aria-label="FC Basel themed visual"><span>FCB</span><strong>BASEL</strong></div>
-                    <div class="card-content">
-                        <h3>Mohamed Salah at FC Basel</h3>
-                        <p>Salah joined Swiss club Basel in 2012. His performances in Switzerland attracted attention from bigger European clubs and helped him take his first major steps in European football.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-        <section id="form-section" class="form-section container">
-            <div class="form-card">
-                <div><p class="eyebrow">Join the conversation</p><h2>Tell Me About Your Favorites</h2><p>Who is your favorite player, and which club do you support?</p></div>
-                <form id="favorite-form">
-                    <label for="player">Your favorite player's name</label>
-                    <input type="text" id="player" name="player" placeholder="Enter your favorite player's name" required>
-                    <label for="club">Your favorite club</label>
-                    <input type="text" id="club" name="club" placeholder="Enter your favorite club" required>
-                    <button class="button" type="submit">Submit</button>
-                    <p class="form-note">Demo form: your answers are displayed on this page only; they are not sent or stored.</p>
-                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
-                </form>
-            </div>
-        </section>
-        <section class="banner container">
-            <img src="masry%20img.webp" alt="" aria-hidden="true">
-            <div class="banner-overlay"></div>
-            <div class="banner-text">
-                <p class="eyebrow">Your turn</p><h2>Build Your First Web Page</h2>
-                <p>You only need HTML and CSS to start creating your own websites.</p>
-                <a class="button" href="#home">Start exploring</a>
-            </div>
-        </section>
-    </main>
-    <footer class="footer"><p>Made while learning HTML &amp; CSS.</p></footer>
-    <script>
-        const favoriteForm = document.getElementById("favorite-form");
-        const formMessage = document.getElementById("form-message");
-        favoriteForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            const player = document.getElementById("player").value.trim();
-            const club = document.getElementById("club").value.trim();
-            formMessage.textContent = `Thanks! Your favorite player is ${player} and your favorite club is ${club}.`;
-            favoriteForm.reset();
-        });
-    </script>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Mustafa Elmasry home"><span class="brand-mark">M</span><span>MUSTAFA.EXE</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">HOME</a><a href="#projects">PROJECTS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
+    </nav>
+    <span class="system-status"><i></i> SYSTEM ONLINE</span>
+  </header>
+
+  <main id="home">
+    <section class="desktop-hero">
+      <div class="desktop-copy">
+        <p class="terminal-line"><span>guest@mustafa</span>:~$ whoami</p>
+        <p class="pixel-kicker">HEY THERE, I'M</p>
+        <h1>Mustafa<br><em>Elmasry</em><span class="cursor">_</span></h1>
+        <p class="role">Freelance Web Developer<br>&amp; Creative Designer</p>
+        <p class="tagline">Turning Ideas Into Reality.</p>
+        <div class="hero-actions">
+          <a class="pixel-btn primary" href="#projects">VIEW MY WORK <b>↘</b></a>
+          <a class="pixel-btn" href="#contact">LET'S TALK</a>
+        </div>
+        <div class="quick-links"><a href="https://github.com/mustafaelmasry47-byte" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="mailto:mustafaelmasry47@gmail.com">EMAIL ↗</a></div>
+      </div>
+
+      <div class="desktop-scene" aria-label="Retro desktop illustration">
+        <div class="desktop-icons">
+          <button class="desktop-icon" data-open="about-window"><span>📁</span>ABOUT.txt</button>
+          <button class="desktop-icon" data-open="projects-window"><span>🗂️</span>MY WORK</button>
+          <button class="desktop-icon" data-open="contact-window"><span>✉️</span>CONTACT</button>
+        </div>
+        <div class="window profile-window">
+          <div class="window-bar"><span>PLAYER_PROFILE.exe</span><div><b>−</b><b>□</b><b>×</b></div></div>
+          <div class="profile-content">
+            <div class="avatar-frame"><div class="pixel-avatar" aria-label="Pixel art avatar placeholder"><span class="hair"></span><span class="eyes"></span><span class="beard"></span><span class="shirt"></span></div></div>
+            <div class="profile-meta"><span class="online-dot">● AVAILABLE FOR PROJECTS</span><h2>PLAYER 01</h2><p>Creative mind.<br>Builder at heart.</p><div class="xp-label"><span>XP</span><span>LEVEL 18</span></div><div class="xp-bar"><i></i></div></div>
+          </div>
+          <div class="window-foot">LOCATION: EGYPT <span>▲ READY</span></div>
+        </div>
+        <div class="floating-note note-one">✦ IDEAS<br>IN PROGRESS</div>
+        <div class="floating-note note-two">PRESS START<br>TO EXPLORE</div>
+        <div class="ground-grid"></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="projects">
+      <div class="section-heading"><div><p class="pixel-kicker">01 / SELECTED BUILDS</p><h2>My Projects<span class="accent">.</span></h2></div><span class="section-stamp">4 PROJECTS FOUND</span></div>
+      <article class="featured-project">
+        <div class="featured-art arena-art"><span class="art-top">FEATURED PROJECT</span><div class="arena-score"><small>SCHOOL LEAGUE</small><strong>MFA</strong><span>SEASON 2026</span></div><div class="stadium-lights">✦ ✦ ✦ ✦ ✦</div></div>
+        <div class="featured-info"><span class="project-type">01 — SPORTS PLATFORM</span><h3>Mohamed Farid Arena</h3><p>A dedicated platform for the school league, bringing fixtures, standings and top scorers into one place with an Arabic-first interface.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase (in progress)</span></div><a class="text-link" href="https://github.com/mustafaelmasry47-byte/Mohamed_Fareed_Arena_Starter" target="_blank" rel="noreferrer">EXPLORE PROJECT ↗</a></div>
+      </article>
+      <div class="project-grid">
+        <article class="project-card"><div class="project-art cake-art"><span>🍰</span><small>ONLINE SWEET SHOP</small></div><div class="project-info"><span class="project-type">02 — E-COMMERCE</span><h3>Vanilla Cake</h3><p>An online sweets menu with product choices, a cart and WhatsApp ordering.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="text-link" href="https://github.com/mustafaelmasry47-byte/vanila-cake" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></div></article>
+        <article class="project-card"><div class="project-art shanbo-art"><span>✂</span><small>BOOKING EXPERIENCE</small></div><div class="project-info"><span class="project-type">03 — BOOKING SYSTEM</span><h3>SHANBO</h3><p>A barber booking experience with service selection, barber profiles and customer reviews.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="text-link" href="https://github.com/mustafaelmasry47-byte/SHNBO-SALLON" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></div></article>
+        <article class="project-card"><div class="project-art mohtaraf-art"><span>🍽</span><small>RESTAURANT WEBSITE</small></div><div class="project-info"><span class="project-type">04 — WEB EXPERIENCE</span><h3>Al Mohtaraf</h3><p>A restaurant website with a digital menu, categories, search and a shopping cart.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="text-link" href="https://github.com/mustafaelmasry47-byte/Al-Mohtaraf-Restaurant-" target="_blank" rel="noreferrer">VIEW REPOSITORY ↗</a></div></article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-window window" id="about-window">
+        <div class="window-bar"><span>ABOUT_MUSTAFA.txt</span><div><b>−</b><b>□</b><b>×</b></div></div>
+        <div class="about-body"><p class="pixel-kicker">02 / A LITTLE ABOUT ME</p><h2>Curious by nature.<br><em>Creative by choice.</em></h2><p>I'm Mustafa Elmasry, a freelance web developer passionate about technology, design, and creative ideas. I build modern websites and digital experiences, turning concepts into functional and engaging projects.</p><p>Always learning, creating, and improving.</p><span class="arabic-name">مصطفى المصري</span></div>
+      </div>
+      <div class="skills-panel"><p class="pixel-kicker">03 / MY TOOLKIT</p><h2>Skills &amp; Tools</h2><div class="skill-group"><h3>WEB DEVELOPMENT</h3><div class="skill-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git &amp; GitHub</span><span>Responsive Design</span></div></div><div class="skill-group"><h3>GRAPHIC DESIGN</h3><div class="skill-list"><span>UI/UX Design</span><span>Figma</span><span>Logo Design</span></div></div><div class="skill-group"><h3>VIDEO</h3><div class="skill-list"><span>Basic Video Editing</span></div></div></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <p class="pixel-kicker">04 / NEXT QUEST</p><h2>Have an idea?<br><em>Let's build it.</em></h2><p>Have a project in mind or want to work together? Send me a message.</p>
+      <div class="contact-actions"><a class="pixel-btn primary" href="https://wa.me/201500850300" target="_blank" rel="noreferrer">WHATSAPP ME ↗</a><a class="pixel-btn" href="mailto:mustafaelmasry47@gmail.com">EMAIL ME ↗</a></div>
+      <div class="contact-details"><span>01500850300</span><span>mustafaelmasry47@gmail.com</span><a href="https://github.com/mustafaelmasry47-byte" target="_blank" rel="noreferrer">@mustafaelmasry47-byte ↗</a></div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 MUSTAFA ELMASRY</span><span>MADE WITH CURIOSITY <b>✦</b></span><a href="#home">BACK TO TOP ↑</a></footer>
+
+  <div class="masreeno" id="masreeno" role="button" tabindex="0" aria-label="Masreeno, interactive pixel mascot">
+    <div class="masreeno-bubble" id="masreeno-bubble">أهلاً! أنا مصرينو 👋</div>
+    <div class="masreeno-sprite"><i class="m-hair"></i><i class="m-face"></i><i class="m-eyes"></i><i class="m-beard"></i><i class="m-body"></i><i class="m-arm"></i></div>
+    <span class="masreeno-label">MASREENO</span>
+  </div>
+  <div class="taskbar"><span>▦ MUSTAFA OS</span><span>PORTFOLIO BUILD 1.0</span><span id="clock">00:00</span></div>
 </body>
 </html>
