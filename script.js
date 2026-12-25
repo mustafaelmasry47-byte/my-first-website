@@ -1,45 +1,33 @@
 const $ = (s, root=document) => root.querySelector(s);
 const mascot=$("#masreeno"), bubble=$("#masreeno-bubble"), mood=$("#masreeno-mood");
-const bag=$("#masreeno-bag"), bagFeedback=$("#bag-feedback"), overlay=$("#masreeno-overlay"), fx=$("#masreeno-screen-fx");
-let greeted=false, clicks=0, lastTap=0, silentUntil=0, busy=false, sleeping=false, dragging=false, moved=false, startX=0,startY=0,offX=0,offY=0,actionTimer;
-const jokes=["مرة واحد راح للدكتور قاله كل ما أشرب شاي عيني بتوجعني… قاله شيل المعلقة من الكوباية!","مرة كمبيوتر عطس… قالوله يرحمك الله، قالهم عندي فيروس!","واحد نام متأخر… صحي لقى نفسه بكرة.","مرة واحد اشترى سرير دورين… نام في الدور التاني عشان أحلامه تبقى عالية."];
-const idleActions=[
- ()=>{setMood("walking","بيتمشى");walkTo(randomX(),randomY());},
- ()=>{setMood("cleaning","بينضف المكان");speak("استنى بس أنضف الحتة دي… 🧹");mascot.classList.add("cleaning");later(()=>{mascot.classList.remove("cleaning");setMood("idle","خلصت نضافة")},5200)},
- ()=>{setMood("idle","واقف يفكر");speak("هو أنا لو فضلت واقف كده هقبض مرتب؟") ;later(()=>speak("بهزر… أنا شغال 24 ساعة!"),3600)},
- ()=>{setMood("idle","عايز يحكيلك");speak(jokes[Math.floor(Math.random()*jokes.length)])},
- ()=>{setMood("walking","بيتمشى");walkTo(randomX(),randomY());}
-];
-function later(fn,ms){clearTimeout(actionTimer);actionTimer=setTimeout(fn,ms)}
-function setMood(cls,label){mascot.classList.remove("walking","cleaning","sleeping","hulk","friends","angry","hit","dancing");if(cls)mascot.classList.add(cls);mood.textContent=label}
-function speak(text,force=false){if(Date.now()<silentUntil&&!force)return;bubble.textContent=text;mascot.classList.add("talking");later(()=>mascot.classList.remove("talking"),3800)}
-function randomX(){return Math.max(12,Math.min(innerWidth-100,Math.random()*(innerWidth-120)))}
-function randomY(){return Math.max(90,Math.min(innerHeight-160,Math.random()*(innerHeight-260)+100))}
-function walkTo(x,y){if(sleeping||busy)return;mascot.style.left=x+"px";mascot.style.top=y+"px";mascot.style.right="auto";mascot.style.bottom="auto";later(()=>{if(mascot.classList.contains("walking"))setMood("idle","واقف شوية")},2400)}
-function idleLoop(){if(Date.now()<silentUntil||busy||sleeping||bag.classList.contains("open"))return;const action=idleActions[Math.floor(Math.random()*idleActions.length)];action();later(idleLoop,6500+Math.random()*4500)}
-function hush(){silentUntil=Date.now()+18000;clearTimeout(actionTimer);setMood("idle","ساكت 🤐");mascot.classList.remove("talking");speak("حاضر… هسكت. بس متفتكرش إني نسيت! 🤐",true);later(()=>{silentUntil=0;speak("خلاص رجعت! كنت بتقول حاجة؟",true);idleLoop()},18000)}
-function screenPunch(){fx.className="masreeno-screen-fx punch";later(()=>fx.className="masreeno-screen-fx",800)}
-function hulkScene(){busy=true;setMood("hulk","اتحول لهالك");speak("خلاص بقى! مصرينو العملاق وصل! 😤",true);screenPunch();later(()=>{overlay.classList.add("show");$("#overlay-title").textContent="بووووم!";$("#overlay-copy").textContent="مصرينو ضرب الشاشة بالبوكس… كله هزار كرتوني!";busy=false},900)}
-function friendsScene(){busy=true;setMood("friends","جاب صحابه");speak("يا جماعة تعالوا… في حد بيتنمر عليّا هنا!",true);later(()=>{speak("كلنا بنقولك: سيب مصرينو في حاله! 😠",true);screenPunch()},1300);later(()=>{mascot.classList.remove("friends");setMood("idle","رجع لوحده");busy=false},4800)}
-function tapMasreeno(){const now=Date.now();if(now-lastTap<450){lastTap=0;hush();return}lastTap=now;if(Date.now()<silentUntil)return;clicks++;if(!greeted){greeted=true;speak("أهلاً! أنا مصرينو 👋",true);return}
- if(clicks===2){setMood("angry","متضايق");speak("إيه يا عم؟ بالراحة! أنا مش لعبة 😠");}
- else if(clicks===3){setMood("angry","اتنرفز");speak("إنت بتضربني؟ جرب دوس عليا تاني وهوريك هعمل إيه! 😡");}
- else if(clicks===4){setMood("hit","بيرد عليك");speak("آآخ! خلاص إنت اللي بدأت!",true);screenPunch();later(hulkScene,1200);}
- else if(clicks>=5){clicks=0;friendsScene();}
- else speak("أهلاً بيك تاني!",true);
-}
+const bag=$("#masreeno-bag"), bagFeedback=$("#bag-feedback"), fx=$("#masreeno-screen-fx"), repairButton=$("#screen-repair");
+let greeted=false, clicks=0, lastTap=0, silentUntil=0, busy=false, sleeping=false, dragging=false, moved=false, startX=0,startY=0,offX=0,offY=0,audioContext;
+const timers={idle:0,speech:0,action:0,scene:0};
+const jokes=["الدنيا بقت صعبة يا صاحبي… حتى الشاي بقى محتاجله واسطة.","أنا مش بتمشى كتير… أنا بعمل جولة تفتيش على الإهمال.","واحد بيقول لصاحبه: أنا بقيت نباتي… قاله: يعني بتاكل إيه؟ قاله: كشري من غير بصل!","مرة واحد راح يشتري مخدة… قال للبياع: عايز واحدة أحلامها حلوة.","المرتب بيجري مني… وأنا مش هينفع أجري وراه عشان عندي شغل هنا.","أنا محتاج إجازة من الموقع… بس الموقع رافض يوافق.","هو ليه كل ما أرتب حاجة ألاقي حاجة تانية بايظة؟ دي مش صفحة… دي شقة إيجار قديم."];
+const random=arr=>arr[Math.floor(Math.random()*arr.length)];
+function later(slot,fn,ms){clearTimeout(timers[slot]);timers[slot]=setTimeout(fn,ms)}
+function setMood(cls,label){mascot.classList.remove("walking","cleaning","smoking","sleeping","hulk","friends","angry","hit","dancing");if(cls)mascot.classList.add(cls);if(mood)mood.textContent=label||""}
+function speak(line,force=false,duration=3900){if(Date.now()<silentUntil&&!force)return;bubble.textContent=line;mascot.classList.add("talking");later("speech",()=>mascot.classList.remove("talking"),duration)}
+function pageBounds(){return {width:Math.max(document.documentElement.scrollWidth,innerWidth),height:Math.max(document.documentElement.scrollHeight,innerHeight)}}
+function randomSpot(){const b=pageBounds(),w=mascot.offsetWidth||90,h=mascot.offsetHeight||110;return {x:12+Math.random()*Math.max(20,b.width-w-24),y:110+Math.random()*Math.max(30,b.height-h-150)}}
+function walkTo(x,y){if(sleeping||busy||dragging)return;const r=mascot.getBoundingClientRect(),dx=r.left+scrollX,dy=r.top+scrollY;mascot.style.left=dx+"px";mascot.style.top=dy+"px";mascot.style.right="auto";mascot.style.bottom="auto";const duration=Math.min(6500,Math.max(1600,Math.hypot(x-dx,y-dy)*5));mascot.style.transition="left "+duration+"ms linear, top "+duration+"ms linear";setMood("walking","بيتمشى");requestAnimationFrame(()=>{mascot.style.left=x+"px";mascot.style.top=y+"px"});later("action",()=>{mascot.style.transition="left .45s ease, top .45s ease";if(!busy&&!sleeping)setMood("","واقف شوية")},duration+100)}
+function cleanUp(){setMood("cleaning","بينضف");speak("وسع كده… المكان محتاج يتروق 🧹");later("action",()=>{setMood("","خلص النضافة");speak("أهو بقى يفتح النفس… مين هيبوّظ ورايا بقى؟")},5200)}
+function smokeBreak(){setMood("smoking","بياخد بريك");speak("الدنيا بقت صعبة يا صاحبي… الواحد محتاج يفصل دقيقتين.",false,5000);later("action",()=>{setMood("","راجع للشغل");speak("يلا نكمل… مفيش وقت للراحة.")},6500)}
+function idleLoop(){if(document.hidden||Date.now()<silentUntil||busy||sleeping||dragging||bag.classList.contains("open")){later("idle",idleLoop,1800);return}const a=random(["walk","clean","smoke","joke","think"]);if(a==="walk"){const p=randomSpot();walkTo(p.x,p.y)}else if(a==="clean")cleanUp();else if(a==="smoke")smokeBreak();else if(a==="joke"){setMood("","بيفكر في إفيه");speak(random(jokes))}else{setMood("","سرحان");speak("أنا بفكر… هو أنا اللي بنضف الموقع ولا الموقع اللي بينضفني؟")}later("idle",idleLoop,7000+Math.random()*6500)}
+function hush(){silentUntil=Date.now()+18000;clearTimeout(timers.idle);clearTimeout(timers.speech);mascot.classList.remove("talking");setMood("","ساكت");speak("حاضر… هسكت. بس متفتكرش إني نسيت!",true);later("idle",()=>{silentUntil=0;speak("خلاص… رجعنا للشغل.",true);idleLoop()},18000)}
+function playPunchSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext ||= new AC();if(audioContext.state==="suspended")audioContext.resume();const n=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();o.type="triangle";o.frequency.setValueAtTime(125,n);o.frequency.exponentialRampToValueAtTime(38,n+.22);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.75,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+.32);o.connect(g).connect(audioContext.destination);o.start(n);o.stop(n+.34);const len=Math.floor(audioContext.sampleRate*.18),buf=audioContext.createBuffer(1,len,audioContext.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=audioContext.createBufferSource(),ng=audioContext.createGain();src.buffer=buf;ng.gain.setValueAtTime(.32,n);ng.gain.exponentialRampToValueAtTime(.001,n+.18);src.connect(ng).connect(audioContext.destination);src.start(n)}catch(e){}}
+function crackScreen(){playPunchSound();fx.classList.remove("crack");document.body.classList.remove("screen-hit");void fx.offsetWidth;fx.classList.add("crack");document.body.classList.add("screen-hit");repairButton.classList.add("visible");later("scene",()=>document.body.classList.remove("screen-hit"),650)}
+function hulkScene(){busy=true;setMood("hulk","اتعصب");speak("خلاص بقى! أنا مش هسكت على كده!",true);later("scene",()=>{crackScreen();setMood("hit","ضرب الشاشة");busy=false;later("action",()=>{if(!sleeping)setMood("","واقف بعد الخبطة")},1500)},450)}
+function friendsScene(){busy=true;setMood("friends","جاب صحابه");speak("يا جدعان! حد يلحقني… الواد ده مش سايبني في حالي!",true);later("scene",()=>{speak("إحنا جينا كلنا… اعتذر للراجل يا معلم!",true);crackScreen()},1100);later("action",()=>{setMood("","رجع لوحده");busy=false},4800)}
+function tapMasreeno(){const now=Date.now();if(sleeping){sleeping=false;setMood("","صحي من النوم");speak("إيه يا عم؟ كنت في عز النوم!",true);return}if(now-lastTap<450){lastTap=0;hush();return}lastTap=now;if(Date.now()<silentUntil||busy)return;clicks++;if(!greeted){greeted=true;speak("إيه ده؟ مين اللي خبطني؟",true)}else if(clicks<=2){setMood("angry","متضايق");speak("بالراحة يا عم! هو أنا عملتلك إيه؟",true)}else if(clicks===3){setMood("angry","اتنرفز");speak("جرب دوس عليا تاني وهوريك هعمل إيه!",true)}else if(clicks===4){setMood("hit","بيجهز للضربة");speak("خلاص… إنت اللي طلبتها!",true);later("scene",hulkScene,500)}else{clicks=0;friendsScene()}}
 mascot.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;dragging=true;moved=false;startX=e.clientX;startY=e.clientY;const r=mascot.getBoundingClientRect();offX=e.clientX-r.left;offY=e.clientY-r.top;mascot.setPointerCapture(e.pointerId)});
-mascot.addEventListener("pointermove",e=>{if(!dragging)return;if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>8)moved=true;if(moved){mascot.style.left=Math.max(0,Math.min(innerWidth-90,e.clientX-offX))+"px";mascot.style.top=Math.max(70,Math.min(innerHeight-130,e.clientY-offY))+"px";mascot.style.right="auto";mascot.style.bottom="auto"}});
-mascot.addEventListener("pointerup",()=>{dragging=false;if(!moved)tapMasreeno()});
+mascot.addEventListener("pointermove",e=>{if(!dragging)return;if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>8)moved=true;if(moved){mascot.style.transition="none";mascot.style.left=Math.max(0,e.clientX-offX+scrollX)+"px";mascot.style.top=Math.max(80,e.clientY-offY+scrollY)+"px";mascot.style.right="auto";mascot.style.bottom="auto"}});
+mascot.addEventListener("pointerup",()=>{dragging=false;if(!moved)tapMasreeno();else later("idle",idleLoop,1200)});
 mascot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tapMasreeno()}});
-$("#bag-toggle").addEventListener("click",()=>bag.classList.toggle("open"));
-$("#bag-close").addEventListener("click",()=>bag.classList.remove("open"));
+$("#bag-toggle").addEventListener("click",()=>bag.classList.toggle("open"));$("#bag-close").addEventListener("click",()=>bag.classList.remove("open"));
 document.querySelectorAll("[data-item]").forEach(btn=>btn.addEventListener("click",()=>useItem(btn.dataset.item)));
-function useItem(item){bag.classList.remove("open");if(item==="food"){sleeping=false;setMood("dancing","مبسوط وبيأكل");speak("ياااه! الأكل ده عشقي ❤️ تسلم إيدك!",true);bagFeedback.textContent="مصرينو أكل وبقى مبسوط.";later(()=>setMood("idle","شبعان ورايق"),4000)}
-if(item==="bed"){sleeping=true;busy=false;setMood("sleeping","نايم… ششش");speak("تصبح على خير… خمس دقايق بس 😴",true);bagFeedback.textContent="مصرينو نام. دوس عليه مرتين عشان تصحيه."; }
-if(item==="shoe"){sleeping=false;setMood("hit","اتخض من الجزمة");speak("يا نهار أبيض! جزمة؟! طب استنى عليّا!",true);screenPunch();later(()=>{setMood("angry","متغاظ");speak("أنا هفتكرلك الجزمة دي!",true)},900);bagFeedback.textContent="مصرينو اتفاجئ بالجزمة ومش ناسيها!";}}
-$("#overlay-close").addEventListener("click",()=>{overlay.classList.remove("show");setMood("idle","رجع لطبيعته");speak("رجعنا بالسلامة… بس الحساب لسه مفتوح 😏",true);clicks=0;});
-overlay.addEventListener("click",e=>{if(e.target===overlay)$("#overlay-close").click()});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)clearTimeout(actionTimer);else idleLoop()});
-window.addEventListener("resize",()=>{const r=mascot.getBoundingClientRect();if(r.left>innerWidth-70)mascot.style.left=(innerWidth-100)+"px"});
-setMood("idle","بيتمشى");later(idleLoop,2200);
+function useItem(item){bag.classList.remove("open");if(item==="food"){sleeping=false;setMood("dancing","مبسوط");speak("يا سلام! أخيرًا حد افتكر يجيبلي أكل!",true);bagFeedback.textContent="مصرينو أكل وبقى مبسوط.";later("action",()=>setMood("","شبعان ورايق"),4200)}else if(item==="bed"){sleeping=true;busy=false;clearTimeout(timers.idle);setMood("sleeping","نايم");speak("أنا داخل أنام… محدش يصحيني إلا لما الموقع يخلص!",true);bagFeedback.textContent="مصرينو نام. اضغط عليه عشان تصحيه."}else if(item==="shoe"){sleeping=false;setMood("hit","اتخض");speak("يا نهار أبيض! جزمة؟ طب استنى عليّا!",true);crackScreen();bagFeedback.textContent="مصرينو اتخض من الجزمة ومش ناسيها!";later("action",()=>{setMood("angry","متغاظ");speak("أنا هفتكرلك الجزمة دي!",true)},900)}}
+repairButton.addEventListener("click",()=>{fx.classList.remove("crack");repairButton.classList.remove("visible");document.body.classList.remove("screen-hit");clicks=0;speak("الشاشة رجعت سليمة… المرة الجاية بالراحة بقى.",true)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)Object.values(timers).forEach(clearTimeout);else idleLoop()});
+window.addEventListener("resize",()=>{const b=pageBounds(),r=mascot.getBoundingClientRect();if(r.left>b.width-80)mascot.style.left=(b.width-100)+"px"});
+setMood("","بيتمشى");mascot.style.left=Math.max(16,innerWidth-125)+"px";mascot.style.top=(scrollY+Math.max(130,innerHeight-210))+"px";mascot.style.right="auto";mascot.style.bottom="auto";later("idle",idleLoop,2200);
