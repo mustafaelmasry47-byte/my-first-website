@@ -73,3 +73,52 @@ body.screen-hit{animation:site-hit .48s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes mas-hit{20%{transform:translateX(-18px) rotate(-18deg)}55%{transform:translateX(16px) rotate(14deg)}}
 @keyframes friends-arrive{from{transform:translateX(-50px);opacity:0}to{transform:translateX(0);opacity:1}}
 @media(max-width:600px){.masreeno-dock{transform:scale(.9);transform-origin:top left}.masreeno-bag-button{right:12px;bottom:12px}.masreeno-bag{right:12px;bottom:60px}#screen-repair{right:12px;top:90px}}
+
+/* Character redesign: expressive illustrated mascot */
+.masreeno-dock{position:absolute;left:auto;right:auto;top:auto;bottom:auto;width:112px;z-index:45;text-align:center;touch-action:none;user-select:none;cursor:grab;transition:left .35s ease,top .35s ease}
+.masreeno-dock:active{cursor:grabbing}
+.masreeno-character{width:112px;height:145px;position:relative;margin:auto;image-rendering:auto;filter:drop-shadow(0 7px 5px #2222);animation:mas-idle 2.2s ease-in-out infinite}
+.mas-body-art{width:100%;height:100%;overflow:visible}
+.masreeno-mood{font:10px var(--mono);color:#68675f;background:#f4f1eaee;border-radius:12px;padding:2px 7px;margin-top:-2px;display:inline-block}
+.masreeno-bubble{position:absolute;right:72px;bottom:100px;min-width:175px;max-width:230px;background:#fffdf7;border:1.5px solid #20211f;border-radius:13px 13px 3px 13px;padding:9px 12px;font:600 12px/1.55 var(--body);box-shadow:3px 4px 0 #20211f;opacity:0;transform:translateY(7px) scale(.96);pointer-events:none;transition:.2s}
+.masreeno-dock.talking .masreeno-bubble{opacity:1;transform:none}
+.mas-broom,.mas-broom-head,.mas-cig-prop{transform-box:fill-box;transform-origin:bottom center}
+.mas-broom,.mas-broom-head{opacity:0}
+.masreeno-dock.cleaning .mas-broom,.masreeno-dock.cleaning .mas-broom-head{opacity:1}
+.masreeno-dock.cleaning .mas-broom{animation:broom-swing .32s ease-in-out infinite alternate}
+.masreeno-dock.cleaning .mas-broom-head{animation:broom-swing .32s ease-in-out infinite alternate}
+.masreeno-dock.cleaning .mas-body-art{animation:clean-bounce .42s ease-in-out infinite alternate}
+.masreeno-dock.cleaning .mas-arm.arm-right{animation:arm-sweep .32s ease-in-out infinite alternate}
+.masreeno-dock.facing-left .mas-body-art{transform:scaleX(-1)}
+.masreeno-dock.walking .mas-body-art{animation:walk-cycle .32s ease-in-out infinite alternate}
+.masreeno-dock.walking .mas-legs{transform-origin:75px 140px;animation:leg-walk .32s ease-in-out infinite alternate}
+.mas-cig-prop{opacity:0}
+.masreeno-dock.smoking .mas-cig-prop{opacity:1}
+.masreeno-dock.smoking .mas-cig-prop .lighter-flame{animation:flame-flicker .15s infinite alternate}
+.masreeno-dock.smoking .mas-cig-prop .lighter{animation:lighter-flicker .35s ease-in-out 3}
+.masreeno-dock.smoking .mas-body-art{animation:mas-sigh 2s ease-in-out infinite}
+.masreeno-dock.hulk .mas-body-art{transform:scale(1.24);filter:drop-shadow(0 0 10px #7cae43);animation:hulk-breathe .3s ease-in-out infinite alternate}
+.masreeno-dock.hulk .mas-body-art>path:nth-of-type(2){fill:#6d9d3e}
+.masreeno-dock.hit .mas-body-art{animation:mas-hit .38s ease}
+.masreeno-dock.sleeping .mas-body-art{transform:rotate(90deg) scale(.82)}
+.masreeno-friends{position:absolute;display:flex;align-items:end;gap:0;left:-98px;bottom:20px}
+.mini-masreeno{width:72px;height:100px;filter:drop-shadow(0 4px 3px #2222);animation:friend-bounce .4s ease-in-out infinite alternate}
+.masreeno-friends.charging{animation:friends-rush .65s ease-in forwards}
+.mas-cartoon-bomb{position:absolute;right:-26px;top:40px;font-size:31px;animation:bomb-toss 1.45s ease-in forwards;z-index:5}
+.masreeno-screen-fx.blast{opacity:1;background:radial-gradient(circle at 52% 48%,#fff 0 2%,#ffd36b 3% 7%,#f15b35 8% 13%,transparent 35%);animation:blast-flash .7s ease-out}
+@keyframes mas-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes walk-cycle{from{transform:translateY(1px) rotate(-4deg)}to{transform:translateY(-4px) rotate(4deg)}}
+@keyframes leg-walk{from{transform:translateX(-4px) rotate(-8deg)}to{transform:translateX(4px) rotate(8deg)}}
+@keyframes clean-bounce{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(3px) rotate(2deg)}}
+@keyframes broom-swing{from{transform:rotate(-24deg)}to{transform:rotate(28deg)}}
+@keyframes arm-sweep{from{transform:rotate(-22deg)}to{transform:rotate(24deg)}}
+@keyframes flame-flicker{from{opacity:.6;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
+@keyframes lighter-flicker{0%,100%{transform:rotate(0)}50%{transform:rotate(-15deg)}}
+@keyframes mas-sigh{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hulk-breathe{to{transform:scale(1.3)}}
+@keyframes mas-hit{20%{transform:translateX(-20px) rotate(-14deg)}55%{transform:translateX(15px) rotate(10deg)}}
+@keyframes friend-bounce{to{transform:translateY(-5px) rotate(3deg)}}
+@keyframes friends-rush{to{transform:translateX(130px);opacity:.15}}
+@keyframes bomb-toss{0%{transform:translate(0,0) rotate(0)}65%{transform:translate(-180px,90px) rotate(300deg)}100%{transform:translate(-220px,150px) scale(.2);opacity:0}}
+@keyframes blast-flash{0%{opacity:0}18%{opacity:1}100%{opacity:.7}}
+@media(max-width:600px){.masreeno-dock{width:96px}.masreeno-character{width:96px;height:126px}.masreeno-bubble{right:62px;bottom:90px;max-width:190px}}
