@@ -122,3 +122,29 @@ body.screen-hit{animation:site-hit .48s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes bomb-toss{0%{transform:translate(0,0) rotate(0)}65%{transform:translate(-180px,90px) rotate(300deg)}100%{transform:translate(-220px,150px) scale(.2);opacity:0}}
 @keyframes blast-flash{0%{opacity:0}18%{opacity:1}100%{opacity:.7}}
 @media(max-width:600px){.masreeno-dock{width:96px}.masreeno-character{width:96px;height:126px}.masreeno-bubble{right:62px;bottom:90px;max-width:190px}}
+
+
+/* Tea break: a little shared hangout inside the mascot's bag */
+.tea-scene{position:fixed;inset:0;z-index:115;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:24px;background:#172321eF;color:#f8f3e8}
+.tea-scene.open{display:flex;animation:tea-in .35s ease-out}
+.tea-scene-head{width:min(560px,94vw);display:flex;justify-content:space-between;align-items:center;font:600 13px var(--mono);letter-spacing:.08em}
+.tea-scene-head button{width:36px;height:36px;border:1px solid #f8f3e8;background:transparent;color:#f8f3e8;font-size:25px;cursor:pointer}
+.tea-table{width:min(560px,94vw);height:250px;position:relative;border-bottom:15px solid #8b5735;border-radius:0 0 16px 16px;background:linear-gradient(180deg,transparent 0 66%,#8b5735 66% 100%)}
+.tea-person{position:absolute;bottom:38px;width:115px;height:170px;display:flex;align-items:center;flex-direction:column;z-index:2}
+.user-seat{left:13%}.mas-seat{right:13%}
+.tea-head{font-size:48px;width:68px;height:68px;border-radius:50%;background:#e4b18e;display:grid;place-items:center;border:3px solid #34251f}
+.mas-seat .tea-head{background:#d99a77}
+.tea-torso{width:88px;height:92px;margin-top:-2px;background:#f15b35;border:3px solid #34251f;border-radius:28px 28px 8px 8px}
+.user-seat .tea-torso{background:#b9d9d6}
+.tea-chair{position:absolute;z-index:-1;bottom:0;width:126px;height:90px;border:9px solid #c18a55;border-bottom:0;border-radius:18px 18px 0 0}
+.tea-cup{position:absolute;bottom:16px;font-size:30px;z-index:4;filter:drop-shadow(0 3px 2px #0005);animation:tea-steam 2s ease-in-out infinite}
+.cup-user{left:35%}.cup-mas{right:35%}
+.tea-dialog{width:min(520px,92vw);min-height:54px;padding:14px 18px;text-align:center;background:#f8f3e8;color:#20211f;border-radius:14px;font-weight:700;box-shadow:4px 5px 0 #f15b35}
+.tea-actions{width:min(560px,94vw);display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.tea-actions button{border:1px solid #f8f3e8;background:transparent;color:#f8f3e8;padding:10px 13px;border-radius:30px;font:600 12px var(--body);cursor:pointer}
+.tea-actions button:hover{background:#d9ed73;color:#20211f;border-color:#d9ed73}
+.masreeno-dock.tea-time .masreeno-character{animation:tea-nod 1.2s ease-in-out infinite}
+@keyframes tea-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes tea-steam{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+@keyframes tea-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg) translateY(-3px)}}
+@media(max-width:520px){.tea-table{height:210px}.tea-person{transform:scale(.8);transform-origin:bottom}.user-seat{left:4%}.mas-seat{right:4%}.tea-cup{font-size:24px}.tea-actions button{font-size:11px;padding:9px 10px}}
