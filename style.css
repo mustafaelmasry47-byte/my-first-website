@@ -59,7 +59,7 @@
 .masreeno-screen-fx{position:fixed;inset:0;z-index:110;pointer-events:none;opacity:0;overflow:hidden}
 .masreeno-screen-fx svg{width:100%;height:100%;overflow:visible}
 .masreeno-screen-fx path{fill:none;stroke:#151515;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px white)}
-.masreeno-screen-fx.crack{opacity:1}
+.masreeno-screen-fx.crack{opacity:1;animation:none;background:transparent}
 .masreeno-screen-fx.crack:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#ffffff30,transparent 38%);animation:crack-glint .7s ease-out}
 #screen-repair{display:none;position:fixed;right:22px;top:100px;z-index:111;border:1px solid var(--ink);background:var(--lime);color:var(--ink);padding:11px 15px;font:600 12px var(--body);box-shadow:4px 4px 0 var(--ink);cursor:pointer}
 #screen-repair.visible{display:block}
