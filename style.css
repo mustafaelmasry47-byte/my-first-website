@@ -174,3 +174,34 @@ body.screen-hit{animation:site-hit .48s cubic-bezier(.36,.07,.19,.97) both}
 .masreeno-dock .mas-broom{display:none}
 .masreeno-dock.cleaning .mas-broom{display:block;animation:broom-swing .45s ease-in-out infinite alternate}
 @media(max-width:600px){.masreeno-dock{width:112px}.masreeno-character{width:100px;height:124px}}
+
+/* Photo-inspired illustrated portrait is the actual mascot artwork */
+.masreeno-dock{width:150px}
+.masreeno-character{width:120px;height:180px;position:relative;image-rendering:auto;filter:drop-shadow(0 7px 5px #20211f35);transform-origin:50% 85%}
+.masreeno-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.mas-body-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mas-body-art>*{visibility:hidden}
+.mas-body-art .mas-broom,.mas-body-art .mas-broom-head,.mas-body-art .mas-cig-prop{visibility:visible}
+.masreeno-dock.walking .masreeno-character{animation:portrait-walk .38s ease-in-out infinite alternate}
+.masreeno-dock.cleaning .masreeno-character{animation:portrait-clean .48s ease-in-out infinite alternate}
+.masreeno-dock.angry .masreeno-character{animation:portrait-angry .14s linear infinite}
+.masreeno-dock.dancing .masreeno-character{animation:portrait-dance .35s ease-in-out infinite alternate}
+.masreeno-dock.hulk .masreeno-character{animation:portrait-hulk .5s ease-in-out infinite alternate}
+.masreeno-dock.hit .masreeno-character{animation:portrait-hit .38s ease}
+.masreeno-dock.sleeping .masreeno-character{animation:portrait-sleep 1.4s ease-in-out infinite alternate}
+.masreeno-dock.facing-left .masreeno-portrait{transform:scaleX(-1)}
+.masreeno-dock.hulk .masreeno-portrait{filter:hue-rotate(42deg) saturate(1.35) brightness(1.05)}
+.masreeno-dock.smoking .mas-cig-prop{opacity:1}
+.masreeno-dock .mas-broom{display:none}
+.masreeno-dock.cleaning .mas-broom{display:block;animation:broom-swing .45s ease-in-out infinite alternate}
+.mini-masreeno{width:66px;height:100px;position:relative;flex:0 0 66px}
+.mini-masreeno .masreeno-portrait{object-fit:contain}
+.mini-masreeno .mas-body-art{display:none}
+@keyframes portrait-walk{from{transform:translateY(2px) rotate(-2deg)}to{transform:translateY(-3px) rotate(2deg)}}
+@keyframes portrait-clean{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(2px) rotate(3deg)}}
+@keyframes portrait-angry{0%,100%{transform:translateX(-2px) rotate(-2deg)}50%{transform:translateX(2px) rotate(2deg)}}
+@keyframes portrait-dance{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-5px)}}
+@keyframes portrait-hulk{to{transform:scale(1.13)}}
+@keyframes portrait-hit{20%{transform:translateX(-18px) rotate(-12deg)}55%{transform:translateX(12px) rotate(9deg)}}
+@keyframes portrait-sleep{to{transform:rotate(8deg) translateY(3px)}}
+@media(max-width:600px){.masreeno-dock{width:124px}.masreeno-character{width:100px;height:150px}.masreeno-bubble{right:76px;bottom:100px;max-width:190px}}
