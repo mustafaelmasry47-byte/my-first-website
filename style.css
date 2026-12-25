@@ -148,3 +148,13 @@ body.screen-hit{animation:site-hit .48s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes tea-steam{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
 @keyframes tea-nod{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg) translateY(-3px)}}
 @media(max-width:520px){.tea-table{height:210px}.tea-person{transform:scale(.8);transform-origin:bottom}.user-seat{left:4%}.mas-seat{right:4%}.tea-cup{font-size:24px}.tea-actions button{font-size:11px;padding:9px 10px}}
+
+
+/* The crew have their own looks, then run off after the scuffle */
+.mini-masreeno:nth-child(1) .mas-shirt{fill:#2878a8!important}
+.mini-masreeno:nth-child(2) .mas-shirt{fill:#e0b43f!important}
+.mini-masreeno:nth-child(3) .mas-shirt{fill:#6d9d67!important}
+.masreeno-friends.leaving .mini-masreeno{animation:friend-run-away .9s cubic-bezier(.4,0,.8,.3) forwards}
+.masreeno-friends.leaving .mini-masreeno:nth-child(2){animation-delay:.12s}
+.masreeno-friends.leaving .mini-masreeno:nth-child(3){animation-delay:.24s}
+@keyframes friend-run-away{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(35px,-14px) rotate(12deg);opacity:1}100%{transform:translate(260px,35px) rotate(28deg);opacity:0}}
