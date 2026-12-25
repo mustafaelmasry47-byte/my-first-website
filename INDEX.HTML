@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A personal website about Mohamed Salah and my journey learning web development.">
+    <title>My First Website | Mohamed Salah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a class="brand" href="#home">My Website</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#cards">Salah's Journey</a>
+                <a href="#form-section">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero container">
+            <span class="badge">New project</span>
+            <div class="hero-text">
+                <p class="eyebrow">Learning by building</p>
+                <h1>My First Website</h1>
+                <p>I'm learning HTML and CSS with Sprix, and this is one of my first projects.</p>
+                <div class="hero-actions">
+                    <a class="button" href="https://sprixportal.jp/" target="_blank" rel="noopener noreferrer">Start learning</a>
+                    <a class="text-link" href="https://sprixportal.jp/" target="_blank" rel="noopener noreferrer">Open Sprix website</a>
+                </div>
+            </div>
+            <img class="hero-image" src="masry%20img.webp" alt="A student sitting at a computer and learning web development">
+        </section>
+
+        <section id="cards" class="cards-section container">
+            <div class="section-heading">
+                <p class="eyebrow">My inspiration</p>
+                <h2>Mohamed Salah's Journey</h2>
+                <p>A few notes about the player who inspires me.</p>
+            </div>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <div class="card-visual salah-visual" role="img" aria-label="Mohamed Salah themed visual">
+                        <span>MO</span>
+                        <strong>THE EGYPTIAN KING</strong>
+                    </div>
+                    <div class="card-content">
+                        <h3>I Love Mohamed Salah</h3>
+                        <p>I love Mohamed Salah, and I don't see him as just an ordinary player. I've followed his journey since his early days at Al Mokawloon, and I've watched him grow into one of Egypt's most successful footballers. His dedication and progress make him a role model for young people.</p>
+                        <p>His journey through European football, his performances with Liverpool, and his commitment to the Egyptian national team have made him a major source of inspiration for me.</p>
+                        <a class="button button-small" href="https://www.youtube.com/watch?v=D5m0UWZWMTc" target="_blank" rel="noopener noreferrer">Watch Salah videos</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-visual award-visual" role="img" aria-label="Football award themed visual">
+                        <span>★</span>
+                        <strong>ACHIEVEMENTS</strong>
+                    </div>
+                    <div class="card-content">
+                        <h3>Among Mohamed Salah's Achievements</h3>
+                        <p>One of Salah's notable achievements is winning the PFA Players' Player of the Year award three times. This places him among the most celebrated players in the history of the award.</p>
+                        <a class="text-link" href="https://en.wikipedia.org/wiki/Mohamed_Salah" target="_blank" rel="noopener noreferrer">Read more about Salah</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-visual roma-visual" role="img" aria-label="AS Roma themed visual">
+                        <span>AS</span>
+                        <strong>ROMA</strong>
+                    </div>
+                    <div class="card-content">
+                        <h3>Mohamed Salah at AS Roma</h3>
+                        <p>After his time at Fiorentina, Salah joined AS Roma in 2015. His pace, dribbling, and goal contributions made him an important player and helped prepare him for the next stage of his career.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-visual basel-visual" role="img" aria-label="FC Basel themed visual">
+                        <span>FCB</span>
+                        <strong>BASEL</strong>
+                    </div>
+                    <div class="card-content">
+                        <h3>Mohamed Salah at FC Basel</h3>
+                        <p>Salah joined Swiss club Basel in 2012. His performances in Switzerland attracted attention from bigger European clubs and helped him take his first major steps in European football.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="form-section" class="form-section container">
+            <div class="form-card">
+                <div>
+                    <p class="eyebrow">Join the conversation</p>
+                    <h2>Tell Me About Your Favorites</h2>
+                    <p>Who is your favorite player, and which club do you support?</p>
+                </div>
+                <form id="favorite-form">
+                    <label for="player">Your favorite player's name</label>
+                    <input type="text" id="player" name="player" placeholder="Enter your favorite player's name" required>
+
+                    <label for="club">Your favorite club</label>
+                    <input type="text" id="club" name="club" placeholder="Enter your favorite club" required>
+
+                    <button class="button" type="submit">Submit</button>
+                    <p class="form-note">Demo form: your answers are displayed on this page only; they are not sent or stored.</p>
+                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="banner container">
+            <img src="masry%20img.webp" alt="" aria-hidden="true">
+            <div class="banner-overlay"></div>
+            <div class="banner-text">
+                <p class="eyebrow">Your turn</p>
+                <h2>Build Your First Web Page</h2>
+                <p>You only need HTML and CSS to start creating your own websites.</p>
+                <a class="button" href="#home">Start exploring</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Made while learning HTML &amp; CSS.</p>
+    </footer>
+
+    <script>
+        const favoriteForm = document.getElementById("favorite-form");
+        const formMessage = document.getElementById("form-message");
+
+        favoriteForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const player = document.getElementById("player").value.trim();
+            const club = document.getElementById("club").value.trim();
+
+            formMessage.textContent = `Thanks! Your favorite player is ${player} and your favorite club is ${club}.`;
+            favoriteForm.reset();
+        });
+    </script>
+</body>
+</html>
